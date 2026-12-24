@@ -30,8 +30,14 @@ public class ChamadoBusiness {
             return chamados;
         }
 
-        public int buscarPorId(int id){
-            return id;
+        public Chamado buscarPorId(int id){
+            for (Chamado chamado : chamados) {
+                if (chamado.getId() == id){
+                    return chamado;
+                }
+            }
+
+            return null;
         }
 
         public int finalizar(int id){

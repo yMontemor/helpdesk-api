@@ -3,10 +3,7 @@ package com.montemor.helpdesk_api.controller;
 import com.montemor.helpdesk_api.business.ChamadoBusiness;
 import com.montemor.helpdesk_api.model.Chamado;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,5 +24,8 @@ public class ChamadoController {
         return chamadoBusiness.cadastrar(chamado);
     }
 
-
+    @GetMapping("/chamados/{id}")
+    public Chamado buscarPorId(@PathVariable int id) {
+        return chamadoBusiness.buscarPorId(id);
+    }
 }
