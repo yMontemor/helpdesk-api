@@ -26,6 +26,15 @@ public class ChamadoBusiness {
             return chamado;
         }
 
+        public boolean validarChamado(Chamado chamado) {
+            if (chamado.getTitulo() == null || chamado.getTitulo().isBlank() ||
+                        chamado.getDescricao() == null || chamado.getDescricao().isBlank() ||
+                        chamado.getSolicitante() == null || chamado.getSolicitante().isBlank()){
+                return false;
+            }
+            return true;
+        }
+
         public List<Chamado> listar(){
             return chamados;
         }

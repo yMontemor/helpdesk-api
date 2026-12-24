@@ -21,8 +21,11 @@ public class ChamadoController {
     }
 
     @PostMapping("/chamados")
-    public Chamado cadastrar(@RequestBody Chamado chamado) {
-        return chamadoBusiness.cadastrar(chamado);
+    public ResponseEntity<Chamado> cadastrar(@RequestBody Chamado chamado) {
+        if (!chamadoBusiness.validarChamado(chamado)) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.status(201).body(chamadoBusiness.cadastrar(chamado));
     }
 
     @GetMapping("/chamados/{id}")
