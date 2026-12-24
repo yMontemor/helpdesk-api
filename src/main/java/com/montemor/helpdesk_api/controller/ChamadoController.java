@@ -3,6 +3,7 @@ package com.montemor.helpdesk_api.controller;
 import com.montemor.helpdesk_api.business.ChamadoBusiness;
 import com.montemor.helpdesk_api.model.Chamado;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,7 +26,22 @@ public class ChamadoController {
     }
 
     @GetMapping("/chamados/{id}")
-    public Chamado buscarPorId(@PathVariable int id) {
-        return chamadoBusiness.buscarPorId(id);
+    public ResponseEntity<Chamado> buscarPorId(@PathVariable int id) {
+        Chamado chamado = chamadoBusiness.buscarPorId(id);
+
+        if (chamado == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(chamado);
+    }
+
+    @PatchMapping("/chamados/{id}/finalizar")
+    public ResponseEntity<Chamado> finalizar(@PathVariable int id) {
+        Chamado chamado = chamadoBusiness.finalizar(id);
+        if (chamado == null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(chamado);
     }
 }

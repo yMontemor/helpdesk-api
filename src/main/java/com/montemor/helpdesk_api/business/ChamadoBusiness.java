@@ -40,7 +40,21 @@ public class ChamadoBusiness {
             return null;
         }
 
-        public int finalizar(int id){
-            return id;
+        public Chamado finalizar(int id){
+
+            Chamado chamado = buscarPorId(id);
+
+            // Verificar se o chamado não foi encontrado
+            if (chamado == null){
+                return null;
+            }
+
+            // Finalizar o chamado caso esteja aberto
+            if(chamado.getStatus() == Status.ABERTO){
+                chamado.setStatus(Status.FINALIZADO);
+            }
+
+            // Retornar o objeto atualizado
+            return chamado;
         }
 }
