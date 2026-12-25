@@ -41,10 +41,18 @@ public class ChamadoController {
 
     @PatchMapping("/chamados/{id}/finalizar")
     public ResponseEntity<Chamado> finalizar(@PathVariable int id) {
-        Chamado chamado = chamadoBusiness.finalizar(id);
-        if (chamado == null){
-            return ResponseEntity.notFound().build();
+
+        try {
+            Chamado chamado = chamadoBusiness.finalizar(id);
+            if (chamado == null){
+                return ResponseEntity.notFound().build();
+            }
+            return ResponseEntity.ok(chamado);
+
+        } catch (IllegalStateException e) {
+
+            return ResponseEntity.status(409).build();
         }
-        return ResponseEntity.ok(chamado);
     }
+
 }

@@ -10,7 +10,7 @@ import java.util.List;
 @Service
 
 public class ChamadoBusiness {
-        private List<Chamado> chamados = new ArrayList<>();
+        private final List<Chamado> chamados = new ArrayList<>();
         private int proximoId = 1;
 
         public Chamado cadastrar(Chamado chamado){
@@ -56,6 +56,10 @@ public class ChamadoBusiness {
             // Verificar se o chamado não foi encontrado
             if (chamado == null){
                 return null;
+            }
+
+            if(chamado.getStatus() ==  Status.FINALIZADO){
+                throw new IllegalStateException("Chamado já foi finalizado");
             }
 
             // Finalizar o chamado caso esteja aberto
