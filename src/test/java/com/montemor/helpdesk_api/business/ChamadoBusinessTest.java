@@ -151,4 +151,52 @@ public class ChamadoBusinessTest {
         // Assert
         assertNull(chamadoInexistente);
     }
+
+    @Test
+    public void deveRejeitarChamadoComTituloNulo(){
+        // Arrange
+        chamado.setTitulo(null);
+        // Act
+        boolean resultado =  chamadoBusiness.validarChamado(chamado);
+
+        // Assert
+        assertFalse(resultado);
+    }
+
+    @Test
+    public void deveRejeitarChamadoComDescricaoVazia(){
+        // Arrange
+        chamado.setDescricao("");
+        // Act
+        boolean resultado = chamadoBusiness.validarChamado(chamado);
+        // Assert
+        assertFalse(resultado);
+    }
+
+    @Test
+    public void deveRejeitarChamadoComSolicitanteNulo(){
+        // Arrange
+        chamado.setSolicitante(null);
+        // Act
+        boolean resultado = chamadoBusiness.validarChamado(chamado);
+        // Assert
+        assertFalse(resultado);
+    }
+
+    @Test
+    public void deveBuscarSegundoChamadoDaLista(){
+        // Arrange
+        Chamado novoChamado = new Chamado();
+        novoChamado.setTitulo("Novo chamado");
+        novoChamado.setDescricao("Nova descrição");
+        novoChamado.setSolicitante("Novo solicitante");
+        chamadoBusiness.cadastrar(chamado);
+        Chamado segundoChamado = chamadoBusiness.cadastrar(novoChamado);
+
+        // Act
+        Chamado chamadoEncontrado = chamadoBusiness.buscarPorId(segundoChamado.getId());
+
+        // Assert
+        assertEquals(segundoChamado.getId(), chamadoEncontrado.getId());
+    }
 }
