@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-
 public class ChamadoController {
 
     @Autowired
@@ -41,18 +40,14 @@ public class ChamadoController {
 
     @PatchMapping("/chamados/{id}/finalizar")
     public ResponseEntity<Chamado> finalizar(@PathVariable int id) {
-
         try {
             Chamado chamado = chamadoBusiness.finalizar(id);
-            if (chamado == null){
+            if (chamado == null) {
                 return ResponseEntity.notFound().build();
             }
             return ResponseEntity.ok(chamado);
-
         } catch (IllegalStateException e) {
-
             return ResponseEntity.status(409).build();
         }
     }
-
 }

@@ -8,21 +8,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-
 public class ChamadoBusiness {
     private final List<Chamado> chamados = new ArrayList<>();
     private int proximoId = 1;
 
     public Chamado cadastrar(Chamado chamado) {
-        // 1. Atribuir o proximoId ao chamado
         chamado.setId(proximoId);
-        // 2. Incrementar o proximoId
         proximoId++;
-        // 3. Definir o status inicial como ABERTO
         chamado.setStatus(Status.ABERTO);
-        // 4. Adicionar o chamado à lista de chamados
         chamados.add(chamado);
-        // 5. Retornar o chamado cadastrado
         return chamado;
     }
 
@@ -50,10 +44,8 @@ public class ChamadoBusiness {
     }
 
     public Chamado finalizar(int id) {
-
         Chamado chamado = buscarPorId(id);
 
-        // Verificar se o chamado não foi encontrado
         if (chamado == null) {
             return null;
         }
@@ -64,7 +56,6 @@ public class ChamadoBusiness {
 
         chamado.setStatus(Status.FINALIZADO);
 
-        // Retornar o objeto atualizado
         return chamado;
     }
 }

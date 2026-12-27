@@ -10,7 +10,6 @@ import static com.montemor.helpdesk_api.model.Status.ABERTO;
 import static com.montemor.helpdesk_api.model.Status.FINALIZADO;
 import static org.junit.jupiter.api.Assertions.*;
 
-
 public class ChamadoBusinessTest {
 
     private ChamadoBusiness chamadoBusiness;
@@ -38,9 +37,11 @@ public class ChamadoBusinessTest {
     public void deveGerarIdsSequenciais() {
         // Arrange
         Chamado chamado2 = new Chamado();
+
         // Act
         Chamado primeiroChamado = chamadoBusiness.cadastrar(chamado);
         Chamado segundoChamado = chamadoBusiness.cadastrar(chamado2);
+
         // Assert
         assertEquals(1, primeiroChamado.getId());
         assertEquals(2, segundoChamado.getId());
@@ -54,7 +55,6 @@ public class ChamadoBusinessTest {
         // Assert
         assertTrue(resultado);
     }
-
 
     @Test
     public void deveRejeitarChamadoComTituloVazio() {
@@ -98,8 +98,10 @@ public class ChamadoBusinessTest {
         Chamado chamado2 = new Chamado();
         chamadoBusiness.cadastrar(chamado);
         chamadoBusiness.cadastrar(chamado2);
+
         // Act
         List<Chamado> chamados = chamadoBusiness.listar();
+
         // Assert
         assertEquals(2, chamados.size());
     }
@@ -108,22 +110,26 @@ public class ChamadoBusinessTest {
     public void deveBuscarChamadoExistentePorId() {
         // Arrange
         Chamado chamadoExistente = chamadoBusiness.cadastrar(chamado);
+
         // Act
         Chamado chamadoEncontrado = chamadoBusiness.buscarPorId(chamadoExistente.getId());
+
         // Assert
         assertEquals(chamadoExistente.getId(), chamadoEncontrado.getId());
     }
 
     @Test
     public void deveRetornarNullAoBuscarChamadoInexistente() {
+        // Act
         Chamado chamadoInexistente = chamadoBusiness.buscarPorId(99);
-        assertNull(chamadoInexistente);
 
+        // Assert
+        assertNull(chamadoInexistente);
     }
 
     @Test
     public void deveFinalizarChamadoAberto() {
-        //Arrange
+        // Arrange
         Chamado chamadoCadastrado = chamadoBusiness.cadastrar(chamado);
 
         // Act
@@ -138,53 +144,58 @@ public class ChamadoBusinessTest {
         // Arrange
         chamadoBusiness.cadastrar(chamado);
         chamadoBusiness.finalizar(chamado.getId());
+
         // Act e Assert
         assertThrows(IllegalStateException.class, () -> chamadoBusiness.finalizar(chamado.getId()));
     }
 
     @Test
     public void deveRetornarNullAoFinalizarChamadoInexistente() {
-        // Arrange
-
         // Act
         Chamado chamadoInexistente = chamadoBusiness.finalizar(99);
+
         // Assert
         assertNull(chamadoInexistente);
     }
 
     @Test
-    public void deveRejeitarChamadoComTituloNulo(){
+    public void deveRejeitarChamadoComTituloNulo() {
         // Arrange
         chamado.setTitulo(null);
+
         // Act
-        boolean resultado =  chamadoBusiness.validarChamado(chamado);
+        boolean resultado = chamadoBusiness.validarChamado(chamado);
 
         // Assert
         assertFalse(resultado);
     }
 
     @Test
-    public void deveRejeitarChamadoComDescricaoVazia(){
+    public void deveRejeitarChamadoComDescricaoVazia() {
         // Arrange
         chamado.setDescricao("");
+
         // Act
         boolean resultado = chamadoBusiness.validarChamado(chamado);
+
         // Assert
         assertFalse(resultado);
     }
 
     @Test
-    public void deveRejeitarChamadoComSolicitanteNulo(){
+    public void deveRejeitarChamadoComSolicitanteNulo() {
         // Arrange
         chamado.setSolicitante(null);
+
         // Act
         boolean resultado = chamadoBusiness.validarChamado(chamado);
+
         // Assert
         assertFalse(resultado);
     }
 
     @Test
-    public void deveBuscarSegundoChamadoDaLista(){
+    public void deveBuscarSegundoChamadoDaLista() {
         // Arrange
         Chamado novoChamado = new Chamado();
         novoChamado.setTitulo("Novo chamado");
