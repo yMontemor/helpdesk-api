@@ -4,7 +4,15 @@ API REST para registrar e acompanhar chamados de suporte técnico. Um chamado co
 
 **Java 21** · **Spring Boot 4.2.1** · **Spring Web MVC** · **Gradle** · **JUnit Jupiter**
 
-Projeto de estudo de Gabriel Montemor. A primeira versão usa uma lista em memória para explorar regras de negócio, respostas HTTP e testes unitários. **Reiniciar a aplicação apaga os chamados e reinicia a sequência de IDs.**
+## Objetivo do projeto
+
+Desenvolvi a Helpdesk API para consolidar o que aprendi no curso de Java do Jovem Tranquilão. Escolhi o tema a partir da minha experiência com suporte técnico, em que acompanho chamados desde a abertura até a finalização.
+
+Para praticar com autonomia, escrevi o código da aplicação manualmente. Usei orientação a objetos para representar os chamados, a API de Collections do Java para armazená-los em memória e o Spring Boot para expor as operações pela API REST. Com o JUnit, escrevi testes unitários para verificar regras como a rejeição de uma segunda tentativa de finalizar o mesmo chamado.
+
+Os exemplos e exercícios das aulas estão no [repositório do curso de Java do Jovem Tranquilão](https://github.com/yMontemor/curso-java-jovem-tranquilao).
+
+**Reiniciar a aplicação apaga os chamados e reinicia a sequência de IDs.**
 
 ## Executar localmente
 
