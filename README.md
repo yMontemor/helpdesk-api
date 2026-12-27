@@ -78,18 +78,61 @@ Os três campos são obrigatórios. A API rejeita campos ausentes, nulos, vazios
 | `GET /chamados/1` | `200` com o status ainda `FINALIZADO` |
 | `GET /chamados/99` | `404` se o ID 99 não existir |
 
-## Organização do código
+## Arquitetura do projeto
+
+A Helpdesk API é uma aplicação monolítica organizada em camadas. O Spring Boot executa a API em um único processo. O pacote `controller` cuida da comunicação HTTP, o `business` implementa as regras de negócio e o `model` define os tipos usados por ambos.
 
 ```mermaid
-flowchart LR
-    A[Cliente HTTP] -->|Requisição| B[ChamadoController]
-    B -->|Operação| C[ChamadoBusiness]
-    C --> D[(Lista em memória)]
+flowchart TB
+    cliente["Cliente HTTP (Postman)"]
+    subgraph api["Helpdesk API · Spring Boot"]
+        controller["ChamadoController"]
+        business["ChamadoBusiness"]
+        dados["ArrayList de chamados em memória"]
+        modelo["Model · Chamado e Status"]
+        controller -->|Delega operações| business
+        business -->|Mantém e consulta| dados
+        controller -.->|Recebe e devolve Chamado| modelo
+        business -.->|Lê e altera o status| modelo
+    end
+    cliente -->|Requisição HTTP| controller
+    controller -->|Resposta HTTP| cliente
 ```
 
-- [ChamadoController](src/main/java/com/montemor/helpdesk_api/controller/ChamadoController.java) recebe as requisições e define as respostas HTTP.
-- [ChamadoBusiness](src/main/java/com/montemor/helpdesk_api/business/ChamadoBusiness.java) valida os dados, atribui IDs, consulta a lista e controla a finalização.
-- [Chamado](src/main/java/com/montemor/helpdesk_api/model/Chamado.java) representa o registro de suporte. [Status](src/main/java/com/montemor/helpdesk_api/model/Status.java) define os estados possíveis.
+As setas contínuas mostram a comunicação e o acesso aos dados. As pontilhadas indicam quais componentes usam o modelo.
+
+| Pacote | Classes | Responsabilidade |
+| --- | --- | --- |
+| `controller` | [ChamadoController](src/main/java/com/montemor/helpdesk_api/controller/ChamadoController.java) | Recebe as requisições, chama a camada de negócio e define o código HTTP e o corpo da resposta. |
+| `business` | [ChamadoBusiness](src/main/java/com/montemor/helpdesk_api/business/ChamadoBusiness.java) | Valida os campos, gera IDs, mantém a lista de chamados e controla a finalização. |
+| `model` | [Chamado](src/main/java/com/montemor/helpdesk_api/model/Chamado.java) e [Status](src/main/java/com/montemor/helpdesk_api/model/Status.java) | Representam os dados do chamado e seus estados possíveis, `ABERTO` e `FINALIZADO`. |
+
+### Como a API finaliza um chamado
+
+Ao receber `PATCH /chamados/1/finalizar`, o controller encaminha o ID para a camada de negócio. O resultado da busca e o estado do chamado determinam a resposta.
+
+```mermaid
+sequenceDiagram
+    participant P as Postman
+    participant C as ChamadoController
+    participant B as ChamadoBusiness
+    P->>C: PATCH /chamados/1/finalizar
+    C->>B: finalizar(1)
+    B->>B: buscarPorId(1)
+    alt ID inexistente
+        B-->>C: null
+        C-->>P: 404 Not Found
+    else Chamado já finalizado
+        B-->>C: IllegalStateException
+        C-->>P: 409 Conflict
+    else Chamado aberto
+        B->>B: Altera o status para FINALIZADO
+        B-->>C: Chamado atualizado
+        C-->>P: 200 OK com o chamado em JSON
+    end
+```
+
+A separação permite testar a regra de finalização diretamente em `ChamadoBusinessTest`, sem iniciar o servidor HTTP. Por exemplo, o teste `deveImpedirFinalizacaoDuplicada` verifica a exceção que o controller converte em `409 Conflict`.
 
 ## Testes e cobertura
 
